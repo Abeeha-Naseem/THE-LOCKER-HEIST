@@ -1,44 +1,71 @@
-# The Locker Heist (CL1004 - OOP Semester Project)
+# The Locker Heist
 
-A console detective game written in C++ using OOP concepts.
-Visit 7 locations and interview 8 people, collect letters, place them on a
-Scrabble board, form two words and accuse the right culprit.
+A detective game that runs in the console, written in C++ for our CL1004 (Object Oriented Programming) semester project.
+
+You play a private detective. A locker was robbed during a party at a rich business owner's cottage, and one of the eight people there is the culprit. You visit 7 locations and interview 8 people. Each one gives you a letter and its place on a Scrabble board. When both rows are full you form the two words, and together they point to the culprit's role. Then you accuse the right person before your credibility or turns run out.
 
 ## Team
 - Abeeha Naseem (25F-0044)
-- [Student 2 name] ([roll no])
-- [Student 3 name] ([roll no])
+- Talia Masood (25F-0025)
 
-## Files
-| File | Purpose |
-|------|---------|
-| heist.h | All declarations (structs, enums, exceptions, template, classes) |
-| heist.cpp | All definitions |
-| main.cpp | Starts the GameEngine and catches all exceptions |
-| characters.txt, locations.txt, clue.txt, rules.txt, about.txt | Game data |
-| leader/scoreBoard.txt | Saved results (folder `leader` must exist) |
+Lab Instructor: Mr. Mozeb Ahmed Khan
+Section: [your section] | Group #: [your group number]
 
-## Build and run
-**Visual Studio:** create an empty C++ console project, add the three files, build, then
-make sure all `.txt` files and the `leader` folder are in the project's working directory
-(the same folder as the `.vcxproj`, or set Debugging > Working Directory).
+## What is in this repo
+| File | What it does |
+|------|--------------|
+| `heist.h` | Declarations of all structs, enums, exceptions, the template and the classes |
+| `heist.cpp` | The code of all those classes |
+| `main.cpp` | Starts the game engine and catches every exception |
+| `characters.txt`, `locations.txt`, `clue.txt` | Game data (people, places, letters and words) |
+| `rules.txt` | Max turns, starting credibility and penalties |
+| `about.txt` | Info about the team and the game |
+| `leader/scoreBoard.txt` | Saved results of old games |
 
-**g++:** `g++ -o heist main.cpp heist.cpp` then `./heist`
+Keep the `.txt` files and the `leader` folder in the same folder as the program, or the game will say a file was not found.
 
-## Design choices / deviations from the manual
-1. **Wrong step** = invalid move (interview refused for low credibility, accusing before both
-   words are solved, wrong accusation, forming a word before its row is full): -5 credibility
-   and one turn. **Wrong word**: -10 credibility and one turn. Typing mistakes in menus cost nothing.
-2. A wrong word returns to the Game Menu; the player picks "Form a Word" again.
-3. Accusing is only allowed after **both words are solved** (as in the sample output).
-4. Quit returns to the Main Menu without saving a score.
-5. The sample characters.txt has 8 rows (victim + 7 suspects); we use all 8.
-   Roles are written `Partner_1` / `Partner_2` in the files.
-6. Overloaded `<<` is provided for Tile, Character, Location and Scrabble (insertion only).
-7. Letters in each rack are kept sorted by board position so `rack1 + rack2` gives the readable clue.
+## How to run it
+
+**Mac or Linux (Terminal or VS Code terminal):**
+```
+g++ -std=c++11 -o heist main.cpp heist.cpp
+./heist
+```
+
+**Windows with g++:**
+```
+g++ -std=c++11 -o heist main.cpp heist.cpp
+heist.exe
+```
+
+**Visual Studio:** make an empty C++ console project, add the three code files, build and run. Set the working directory to the folder that has the `.txt` files.
+
+## How to play
+1. Choose **New Game** and type a name (spaces are changed to `_` or `.`).
+2. Visit locations and interview people to collect letters. Each letter goes on the board by itself.
+3. Viewing the board is free. Every other action uses one turn.
+4. When a row is full, choose **Form a Word** and type it. Once both words are right, the culprit's role is shown.
+5. Choose **Accuse a Suspect**. The right person wins the game.
+
+Some people refuse to talk if your credibility is too low (Victim 80, Child 75, Partners 50, PA 35). House help can always be interviewed.
+
+## Rules we followed
+- 25 turns, 100 starting credibility.
+- Wrong word: -10 credibility. Wrong step: -5 credibility.
+- You lose when credibility reaches 0 or the turns finish.
+- Results are saved in `leader/scoreBoard.txt` with the date.
+
+## Things we decided ourselves
+The manual did not say these, so we picked them:
+- A wrong step means an invalid move: interviewing someone you are not allowed to, accusing too early, accusing the wrong person, or forming a word before the row is full. It costs 5 credibility and one turn.
+- A wrong word costs 10 credibility and one turn, and then you go back to the game menu to try again.
+- Typing mistakes in menus cost nothing.
+- You can only accuse after both words are solved.
+- Quit takes you back to the main menu and does not save a score.
+- Roles are written as `Partner_1` and `Partner_2` in the data files so they have no spaces.
 
 ## Known limitations
-- Names cannot contain the `|` symbol (it separates fields in the files).
-- Data files must keep the exact column order; a wrong format gives a "corrupted" error.
-- The culprit is picked randomly, so the same game cannot be replayed.
-- Console only, no colours or saved games in the middle of a play.
+- Names cannot contain the `|` symbol because it separates the fields in the text files.
+- The data files must keep their column order, otherwise the game shows a "corrupted file" error.
+- The culprit is picked randomly, so a game cannot be saved in the middle or replayed.
+- It is console only, with no colours or graphics.

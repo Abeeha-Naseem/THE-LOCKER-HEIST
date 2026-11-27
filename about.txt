@@ -4,14 +4,12 @@
 ==========================================================
 
 Developed By:
-  Abeeha Naseem      | 25F-0044
-  [Student 2 Name]   | [25F-XXXX]
-  [Student 3 Name]   | [25F-XXXX]    (delete if team of 2)
+  Abeeha Naseem       25F-0044
+  Talia Masood       25F-0025
 
 Course:   CL1004 - Object Oriented Programming
-Section:  CS/SE - 3 - A/D
-Semester: Fall 2026
-Lab Instructor: [Instructor Name]
+Section:  SE - 3 A
+Lab Instructor: Sir Mozeb Ahmed Khan
 
 --------------- ABOUT THE GAME ---------------
 
