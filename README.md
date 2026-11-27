@@ -9,7 +9,7 @@ You play a private detective. A locker was robbed during a party at a rich busin
 - Talia Masood (25F-0025)
 
 Lab Instructor: Mr. Mozeb Ahmed Khan
-Section: [your section] | Group #: [your group number]
+Section: [SE 3A] 
 
 ## What is in this repo
 | File | What it does |
