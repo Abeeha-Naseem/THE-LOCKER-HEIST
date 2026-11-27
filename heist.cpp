@@ -12,8 +12,7 @@
 //  Helper functions
 // =====================================================================
 
-// Turns text like "25" into the number 25. Returns false if it is not a number.
-bool stringToInt(const string& text, int& number) {
+// Turns text like "25" into the number 25. Returns false if it is not a number.bool stringToInt(const string& text, int& number) {
     int length = (int)text.length();
     int i = 0;
     bool negative = false;
