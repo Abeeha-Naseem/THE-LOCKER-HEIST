@@ -94,7 +94,8 @@ string padRight(string text, int width) {
 }
 
 // "Bedroom_1" -> "Bedroom 1"
-string prettyName(string name) {
+string prettyName(string name)
+ {
     for (int i = 0; i < (int)name.length(); i++) {
         if (name[i] == '_') {
             name[i] = ' ';
