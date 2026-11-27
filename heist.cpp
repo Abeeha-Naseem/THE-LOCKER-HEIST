@@ -79,7 +79,7 @@ string trimText(string text) {
     while (start <= end && (text[start] == ' ' || text[start] == '\t' || text[start] == '\r')) {
         start++;
     }
-    while (end >= start && (text[end] == ' ' || text[end] == '\t' || text[end] == '\r')) {
+    while (end >=   start && (text[end] == ' ' || text[end] == '\t' || text[end] == '\r')) {
         end--;
     }
     return text.substr(start, end - start + 1);
