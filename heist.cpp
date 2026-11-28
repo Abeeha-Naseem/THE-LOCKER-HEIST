@@ -667,10 +667,14 @@ int Detective::getCredibility() const { return credibility; }
 int Detective::getTurns() const { return turns; }
 
 // Puts the letter in the right rack
-void Detective::collectClue(const Clue& clue) {
-    if (clue.clueRow == WORD_1) {
+void Detective::collectClue(const Clue& clue)
+ {
+    if (clue.clueRow == WORD_1) 
+    {
         rackWord1.addTile(clue.clueLetter, clue.cluePosition);
-    } else {
+    } 
+    else 
+    {
         rackWord2.addTile(clue.clueLetter, clue.cluePosition);
     }
 }
