@@ -12,7 +12,8 @@
 //  Helper functions
 // =====================================================================
 
-// Turns text like "25" into the number 25. Returns false if it is not a number.bool stringToInt(const string& text, int& number) {
+// Turns text like "25" into the number 25. Returns false if it is not a number.
+bool stringToInt(const string& text, int& number) {
     int length = (int)text.length();
     int i = 0;
     bool negative = false;
@@ -79,7 +80,7 @@ string trimText(string text) {
     while (start <= end && (text[start] == ' ' || text[start] == '\t' || text[start] == '\r')) {
         start++;
     }
-    while (end >=   start && (text[end] == ' ' || text[end] == '\t' || text[end] == '\r')) {
+    while (end >= start && (text[end] == ' ' || text[end] == '\t' || text[end] == '\r')) {
         end--;
     }
     return text.substr(start, end - start + 1);
@@ -94,8 +95,7 @@ string padRight(string text, int width) {
 }
 
 // "Bedroom_1" -> "Bedroom 1"
-string prettyName(string name)
- {
+string prettyName(string name) {
     for (int i = 0; i < (int)name.length(); i++) {
         if (name[i] == '_') {
             name[i] = ' ';
@@ -667,10 +667,14 @@ int Detective::getCredibility() const { return credibility; }
 int Detective::getTurns() const { return turns; }
 
 // Puts the letter in the right rack
-void Detective::collectClue(const Clue& clue) {
-    if (clue.clueRow == WORD_1) {
+void Detective::collectClue(const Clue& clue)
+ {
+    if (clue.clueRow == WORD_1) 
+    {
         rackWord1.addTile(clue.clueLetter, clue.cluePosition);
-    } else {
+    } 
+    else 
+    {
         rackWord2.addTile(clue.clueLetter, clue.cluePosition);
     }
 }
