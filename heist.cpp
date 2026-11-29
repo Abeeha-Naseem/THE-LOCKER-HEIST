@@ -433,6 +433,10 @@ void Scrabble::loadWords(string firstWord, string secondWord) {
 
 // Puts a collected letter on the board at its position
 void Scrabble::placeLetter(const Clue& clue) {
+    if (clue.clueRow != WORD_1 && clue.clueRow != WORD_2) {
+        throw InvalidPositionException("Invalid Scrabble row.");
+    }
+
     DynamicArray<Tile>& row = (clue.clueRow == WORD_1) ? row1 : row2;
     const string& target = (clue.clueRow == WORD_1) ? word1 : word2;
 
@@ -493,19 +497,6 @@ ostream& operator<<(ostream& out, const Scrabble& board) {
     out << endl;
     return out;
 }
-
-// =====================================================================
-//  Cottage
-// =====================================================================
-
-/* ---- OLD VERSION (raw DMA, before templates) - kept as a comment ----
-Cottage::Cottage() {
-    locations = new Location[7];
-}
-Cottage::~Cottage() {
-    delete[] locations;
-}
------------------------------------------------------------------------ */
 
 Cottage::Cottage() : locations(LOCATION_COUNT) {
 }
