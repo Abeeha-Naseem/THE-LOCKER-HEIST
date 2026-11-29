@@ -159,6 +159,9 @@ private:
     int size;
 public:
     DynamicArray(int newSize = 0) {
+        if (newSize < 0) {
+            throw InvalidPositionException("Array size cannot be negative.");
+        }
         if (newSize > 0) {
             size = newSize;
             data = new T[size]();
