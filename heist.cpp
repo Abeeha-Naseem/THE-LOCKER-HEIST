@@ -1156,6 +1156,12 @@ string GameEngine::readDetectiveName() {
     bool hasLetter = false;
     bool hasSpace = false;
     for (int i = 0; i < (int)name.length(); i++) {
+        if ((name[i] >= 'A' && name[i] <= 'Z') ||
+            (name[i] >= 'a' && name[i] <= 'z') ||
+            (name[i] >= '0' && name[i] <= '9')) {
+            hasLetterOrNumber = true;
+        }
+
         if (name[i] == ' ') {
             hasSpace = true;
         } else {
