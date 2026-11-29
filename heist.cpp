@@ -565,6 +565,9 @@ Clue Cottage::searchLocation(int index) {
 }
 
 bool Cottage::isSearched(int index) const {
+    if (index < 0 || index >= getLocationCount()) {
+        throw InvalidPositionException("That location does not exist.");
+    }
     return locations[index].locSearchFlag;
 }
 
