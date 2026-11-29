@@ -576,6 +576,9 @@ int Cottage::getLocationCount() const {
 }
 
 string Cottage::getLocationName(int index) const {
+    if (index < 0 || index >= getLocationCount()) {
+        throw InvalidPositionException("That location does not exist.");
+    }
     return prettyName(locations[index].locName);
 }
 
