@@ -1,11 +1,6 @@
-// =====================================================================
-//  heist.h  -  THE LOCKER HEIST (header file)
-//  CL1004 Object Oriented Programming - Semester Project
-//
-//  This file only DECLARES things (interface).
-//  The actual code (definitions) is written in heist.cpp
-//  and the game is started from main.cpp
-// =====================================================================
+// ================================
+// THE LOCKER HEIST (header file)
+// ================================
 #ifndef HEIST_H
 #define HEIST_H
 
@@ -13,9 +8,9 @@
 #include <string>
 using namespace std;
 
-// ---------------------------------------------------------------------
+// ------------------------------
 //  MODULE 1 : Enums and Structs
-// ---------------------------------------------------------------------
+// ------------------------------
 
 // Enums give readable names to numbers, so we write WORD_1 instead of 0.
 enum WordRow { WORD_1, WORD_2 };                           // which row of the board
@@ -62,11 +57,9 @@ bool operator==(const Clue& first, const Clue& second);
 ostream& operator<<(ostream& out, const Tile& tile);
 ostream& operator<<(ostream& out, const Location& place);
 
-// ---------------------------------------------------------------------
+// -------------------------------
 //  MODULE 7 : Exception handling
-//  GameException is the parent of every error in the game.
-//  penaltyKind tells the game engine if the player should lose credibility.
-// ---------------------------------------------------------------------
+// -------------------------------
 class GameException {
 protected:
     string message;
@@ -139,9 +132,9 @@ public:
     InvalidWordException(string msg) : GameException(msg, WRONG_WORD) {}
 };
 
-// ---------------------------------------------------------------------
-//  Small helper functions (written by us, no library tricks)
-// ---------------------------------------------------------------------
+// ----------------------------------------
+//  Small helper functions (written by us)
+// ----------------------------------------
 bool stringToInt(const string& text, int& number);   // "25" -> 25, false if not a number
 string intToString(int number);                      // 25 -> "25"
 string toUpperCase(string text);
@@ -156,10 +149,9 @@ bool askYesNo(const string& prompt);
 void clearScreen();
 void waitForEnter();
 
-// ---------------------------------------------------------------------
+// ---------------------------------------------
 //  MODULE 8 : Template - our own dynamic array
-//  Replaces the raw "new T[]" code that used to be inside the classes.
-// ---------------------------------------------------------------------
+// ---------------------------------------------
 template <class T>
 class DynamicArray {
 private:
@@ -188,24 +180,24 @@ public:
             data = nullptr;
         }
     }
-
     DynamicArray& operator=(const DynamicArray& other) {
         if (this == &other) {
-            return *this;            // assigning to itself, nothing to do
+            return *this;
         }
-        delete[] data;               // free the old memory first
-        size = other.size;
-        if (size > 0) {
-            data = new T[size];
-            for (int i = 0; i < size; i++) {
-                data[i] = other.data[i];
-            }
-        } else {
-            data = nullptr;
-        }
+
+        DynamicArray temp(other);
+
+        T* oldData = data;
+        int oldSize = size;
+
+        data = temp.data;
+        size = temp.size;
+
+        temp.data = oldData;
+        temp.size = oldSize;
+
         return *this;
     }
-
     ~DynamicArray() { delete[] data; }
 
     // [] with a safety check so we never go outside the array
@@ -225,9 +217,9 @@ public:
     int getSize() const { return size; }
 };
 
-// ---------------------------------------------------------------------
-//  MODULE 5 : TileRack - the detective's rack where collected letters are kept
-// ---------------------------------------------------------------------
+// -----------------------------------------------------------------------
+// MODULE 5:TileRack-the detective's rack where collected letters are kept
+// -----------------------------------------------------------------------
 class TileRack {
 private:
     DynamicArray<Tile> tiles;      // the letters
@@ -254,9 +246,9 @@ public:
     TileRack operator+(const TileRack& other) const;
 };
 
-// ---------------------------------------------------------------------
+// -----------------------------------------------------------
 //  MODULE 4 : Scrabble board (two rows: 7 slots and 8 slots)
-// ---------------------------------------------------------------------
+// -----------------------------------------------------------
 class Scrabble {
 private:
     DynamicArray<Tile> row1;       // Word 1 -> 7 slots
@@ -280,9 +272,9 @@ public:
 };
 ostream& operator<<(ostream& out, const Scrabble& board);
 
-// ---------------------------------------------------------------------
+// ---------------------------------------------
 //  MODULE 4 : Cottage - holds the 7 locations
-// ---------------------------------------------------------------------
+// ---------------------------------------------
 class Cottage {
 private:
     DynamicArray<Location> locations;
@@ -301,9 +293,9 @@ public:
     void displayLocations() const;
 };
 
-// ---------------------------------------------------------------------
-//  MODULE 3 + 9 : Characters (abstract base class + derived classes)
-// ---------------------------------------------------------------------
+// ----------------------------
+//  MODULE 3 + 9 : Characters 
+// ----------------------------
 class Character {
 protected:
     string characterName;
@@ -365,7 +357,7 @@ public:
     void displayRacks() const;
 };
 
-// Parent of all seven suspects. Still abstract because display() is not written here.
+// Parent of all seven suspects.
 class Suspect : public Character {
 protected:
     WordRow clueRowChar;
@@ -377,7 +369,6 @@ public:
 };
 
 // "virtual" inheritance below solves the diamond problem for PA
-// (PA gets BusinessRelations AND CloseRelations, and both come from Suspect).
 class BusinessRelations : virtual public Suspect {
 public:
     BusinessRelations(string name, string role, string nation, char letter, int position);
@@ -432,9 +423,9 @@ public:
     virtual int getRequiredCredibility() const;
 };
 
-// ---------------------------------------------------------------------
-//  MODULE 6 : Leader / Score board (reads and writes leader/scoreBoard.txt)
-// ---------------------------------------------------------------------
+// ---------------------------------
+//  MODULE 6 : Leader / Score board
+// ---------------------------------
 class ScoreBoard {
 private:
     string fileName;
@@ -446,9 +437,7 @@ public:
 };
 
 // ---------------------------------------------------------------------
-//  MODULE 12 : GameEngine (Singleton - only one object can ever exist)
-//  Composition : GameEngine owns Detective, Cottage, Scrabble, TileRack, Characters
-//  Association : GameEngine only USES the ScoreBoard (main owns it)
+//  MODULE 12 : GameEngine (only one object can ever exist)
 // ---------------------------------------------------------------------
 class GameEngine {
 private:
@@ -458,36 +447,36 @@ private:
     GameEngine(const GameEngine& other);               // copying is not allowed
     GameEngine& operator=(const GameEngine& other);    // assigning is not allowed
 
-    // --- parts owned by the engine (composition) ---
+    //parts owned by the engine
     Detective detective;
     Cottage cottage;
     Scrabble scrabble;
     TileRack mergedClue;               // Word 1 + Word 2 merged into one clue
 
-    // --- parts only used by the engine (association) ---
+    // parts only used by the engine
     ScoreBoard* scoreBoard;
 
-    // --- the 8 people: victim first, then 7 suspects ---
+    // the 8 people: victim first, then 7 suspects 
     static const int PEOPLE_COUNT = 8;
     static const int SUSPECT_COUNT = 7;
     Character* people[8];
 
-    // --- game data ---
+    //game data
     GameState state;
-    int culpritIndex;                  // 0..6 -> which suspect is the culprit
+    int culpritIndex;                  // which suspect is the culprit(0-6)
     string culpritRole;
     string word1;
     string word2;
     bool word1Solved;
     bool word2Solved;
 
-    // --- rules (loaded from rules.txt) ---
+    // rules
     int maxTurns;
     int startCredibility;
     int wrongStepPenalty;
     int wrongWordPenalty;
 
-    // --- menus and actions ---
+    // menus and actions
     void mainMenuStep();
     void gameStep();
     void startNewGame();
