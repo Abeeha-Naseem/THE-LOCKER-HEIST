@@ -1,4 +1,0 @@
-Detective|Result|Credibility|Turns_Left|Culprit|Date
-bea|WIN|80|05|Partner_1|26-11-26
-USHNA|WIN|70|05|Partner_2|27-11-26
-talia|WIN|90|05|Partner_1|28-11-26

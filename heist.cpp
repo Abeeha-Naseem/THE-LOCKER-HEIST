@@ -1,6 +1,6 @@
 // =====================================================================
 //  heist.cpp  -  THE LOCKER HEIST (implementation file)
-//  Here we write the code of everything that was declared in heist.h
+//  Here we wrote the code of everything that was declared in heist.h
 // =====================================================================
 #define _CRT_SECURE_NO_WARNINGS   // stops Visual Studio complaining about localtime()
 #include "heist.h"
@@ -8,9 +8,9 @@
 #include <cstdlib>
 #include <ctime>
 
-// =====================================================================
+// ===================
 //  Helper functions
-// =====================================================================
+// ===================
 
 // Turns text like "25" into the number 25. Returns false if it is not a number.
 bool stringToInt(const string& text, int& number) {
@@ -199,9 +199,9 @@ void waitForEnter() {
     readLine();
 }
 
-// =====================================================================
+// ====================
 //  Structs: operators
-// =====================================================================
+// ====================
 
 // Two clues are equal only if letter, position and row are all the same
 bool operator==(const Clue& first, const Clue& second) {
@@ -229,9 +229,9 @@ ostream& operator<<(ostream& out, const Location& place) {
     return out;
 }
 
-// =====================================================================
+// =======================================
 //  Exceptions that need a longer message
-// =====================================================================
+// =======================================
 LowCredibilityException::LowCredibilityException(string who, int needed)
     : GameException(who + " refuses to talk to you. Your credibility must be at least " +
                     intToString(needed) + ".", WRONG_STEP) {
@@ -240,23 +240,6 @@ LowCredibilityException::LowCredibilityException(string who, int needed)
 WrongAccusationException::WrongAccusationException(string who)
     : GameException(who + " is innocent! Your accusation was wrong.", WRONG_STEP) {
 }
-
-// =====================================================================
-//  TileRack
-// =====================================================================
-
-/* ---- OLD VERSION (raw DMA, before templates) - kept as a comment ----
-TileRack::TileRack(int rackCapacity) {
-    capacity = rackCapacity;
-    count = 0;
-    tiles = new Tile[capacity];
-    positions = new int[capacity];
-}
-TileRack::~TileRack() {
-    delete[] tiles;
-    delete[] positions;
-}
------------------------------------------------------------------------ */
 
 TileRack::TileRack(int rackCapacity) : tiles(rackCapacity), positions(rackCapacity) {
     capacity = rackCapacity;
@@ -382,23 +365,6 @@ TileRack TileRack::operator+(const TileRack& other) const {
     return merged;
 }
 
-// =====================================================================
-//  Scrabble board
-// =====================================================================
-
-/* ---- OLD VERSION (jagged raw DMA, before templates) - kept as a comment ----
-Scrabble::Scrabble() {
-    board = new Tile*[2];
-    board[0] = new Tile[7];      // row 1 -> 7 slots
-    board[1] = new Tile[8];      // row 2 -> 8 slots
-}
-Scrabble::~Scrabble() {
-    delete[] board[0];
-    delete[] board[1];
-    delete[] board;
-}
------------------------------------------------------------------------------- */
-
 Scrabble::Scrabble() : row1(WORD1_LENGTH), row2(WORD2_LENGTH) {
     word1 = "";
     word2 = "";
@@ -440,22 +406,21 @@ void Scrabble::placeLetter(const Clue& clue) {
     DynamicArray<Tile>& row = (clue.clueRow == WORD_1) ? row1 : row2;
     const string& target = (clue.clueRow == WORD_1) ? word1 : word2;
 
-    // 1) is the position valid?
     if (clue.cluePosition < 1 || clue.cluePosition > row.getSize()) {
         throw InvalidPositionException("That board position does not exist.");
     }
+
     int index = clue.cluePosition - 1;
 
-    // 2) is the slot still empty?
     if (row[index].filled) {
         throw SlotFilledException("That slot on the board is already filled.");
     }
 
-    // 3) is it the right letter for this position? (compare using operator==)
     Clue expected;
     expected.clueLetter = target[index];
     expected.cluePosition = clue.cluePosition;
     expected.clueRow = clue.clueRow;
+
     if (!(clue == expected)) {
         throw WrongLetterException("This letter does not belong at that position.");
     }
@@ -581,9 +546,9 @@ void Cottage::displayLocations() const {
     cout << "===========================" << endl;
 }
 
-// =====================================================================
+// ============================================
 //  Character and the classes derived from it
-// =====================================================================
+// ============================================
 Character::Character(string name, string role, string nation) {
     characterName = name;
     characterRole = role;
@@ -791,9 +756,9 @@ void OwnersChild::display() const {
 
 int OwnersChild::getRequiredCredibility() const { return 75; }
 
-// =====================================================================
+// ============
 //  ScoreBoard
-// =====================================================================
+// ============
 ScoreBoard::ScoreBoard(string file) {
     fileName = file;
 }
@@ -848,9 +813,9 @@ void ScoreBoard::display() const {
     cout << "====================================================" << endl;
 }
 
-// =====================================================================
+// ========================
 //  GameEngine (Singleton)
-// =====================================================================
+// ========================
 GameEngine* GameEngine::instance = nullptr;
 
 GameEngine::GameEngine()
@@ -924,9 +889,9 @@ Character* GameEngine::createCharacter(string name, string role, string nation, 
     throw FileException("characters.txt has an unknown role: " + role);
 }
 
-// ---------------------------------------------------------------------
+// --------------------------
 //  Reading the text files
-// ---------------------------------------------------------------------
+// --------------------------
 
 // rules.txt  ->  Max_Turns=25 ... If anything is wrong we use the default rules.
 void GameEngine::loadRules() {
@@ -1069,9 +1034,9 @@ void GameEngine::showFile(const string& fileName) {
     }
 }
 
-// ---------------------------------------------------------------------
+// --------
 //  Menus
-// ---------------------------------------------------------------------
+// --------
 void GameEngine::showWelcome() {
     cout << "======================================================" << endl;
     cout << "                    THE LOCKER HEIST" << endl;
@@ -1144,8 +1109,9 @@ string GameEngine::readDetectiveName() {
     cout << "Enter detective name (no spaces): ";
     string name = readLine();
 
-    bool hasLetter = false;
+    bool hasLetterOrNumber = false;
     bool hasSpace = false;
+
     for (int i = 0; i < (int)name.length(); i++) {
         if ((name[i] >= 'A' && name[i] <= 'Z') ||
             (name[i] >= 'a' && name[i] <= 'z') ||
@@ -1155,28 +1121,31 @@ string GameEngine::readDetectiveName() {
 
         if (name[i] == ' ') {
             hasSpace = true;
-        } else {
-            hasLetter = true;
         }
+
         if (name[i] == '|') {
             throw InvalidInputException("The | symbol is not allowed in a name.");
         }
     }
-    if (!hasLetter) {
-        throw InvalidInputException("Name cannot be empty.");
+
+    if (!hasLetterOrNumber) {
+        throw InvalidInputException("Name must contain at least one letter or number.");
     }
+
     if (hasSpace) {
         cout << "Your name has spaces. Replace each space with:" << endl;
         cout << "[1] underscore ( _ )" << endl;
         cout << "[2] dot ( . )" << endl;
         int choice = readNumber("Pick: ", 1, 2);
         char replacement = (choice == 1) ? '_' : '.';
+
         for (int i = 0; i < (int)name.length(); i++) {
             if (name[i] == ' ') {
                 name[i] = replacement;
             }
         }
     }
+
     return name;
 }
 
@@ -1256,9 +1225,9 @@ void GameEngine::gameStep() {
     checkGameOver();
 }
 
-// ---------------------------------------------------------------------
+// ----------
 //  Actions
-// ---------------------------------------------------------------------
+// ----------
 
 // Visit a location. Returns true if a turn was used.
 bool GameEngine::visitLocation() {
@@ -1408,9 +1377,9 @@ bool GameEngine::accuseSuspect() {
     return true;
 }
 
-// ---------------------------------------------------------------------
+// ---------------------
 //  Game over handling
-// ---------------------------------------------------------------------
+// ---------------------
 
 // Called from main() when an exception was caught. Applies the penalty.
 void GameEngine::handleException(const GameException& error) {

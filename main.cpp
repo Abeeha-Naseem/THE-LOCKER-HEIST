@@ -1,6 +1,5 @@
 // =====================================================================
 //  main.cpp  -  THE LOCKER HEIST (driver file)
-//  main() only starts the game engine and catches every game exception.
 // =====================================================================
 #include "heist.h"
 #include <cstdlib>
@@ -17,8 +16,8 @@ int main() {
 
     engine.showWelcome();
 
-    // Keep running the game one step at a time until the player exits.
-    // Every exception thrown anywhere in the game is caught right here.
+    // Keep running the game one step at a time until the player exits
+    // Every exception thrown anywhere in the game is caught right here
     while (engine.getState() != STATE_EXIT) {
         try {
             engine.runStep();

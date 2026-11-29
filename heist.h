@@ -158,18 +158,19 @@ private:
     T* data;
     int size;
 public:
-    DynamicArray(int newSize = 0) {
-        if (newSize < 0) {
-            throw InvalidPositionException("Array size cannot be negative.");
-        }
-        if (newSize > 0) {
-            size = newSize;
-            data = new T[size]();
-        } else {
-            size = 0;
-            data = nullptr;
-        }
+  DynamicArray(int newSize = 0) {
+    if (newSize < 0) {
+        throw InvalidPositionException("Array size cannot be negative.");
     }
+    if (newSize > 0) {
+        size = newSize;
+        data = new T[size]();
+    }
+    else {
+        size = 0;
+        data = nullptr;
+    }
+}
 
     // Deep copy: we make our own new array and copy every element
     DynamicArray(const DynamicArray& other) {
