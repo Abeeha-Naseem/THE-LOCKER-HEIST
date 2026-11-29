@@ -294,12 +294,15 @@ void TileRack::appendTile(char letter, int position) {
 // Adds a letter and keeps the rack sorted by board position,
 // so the rack always shows the word in the right order.
 void TileRack::addTile(char letter, int position) {
+    if (position < 1) {
+        throw InvalidPositionException("Tile position must be positive.");
+    }
     if (count >= capacity) {
         throw RackFullException("The rack is full, no more letters can be added.");
     }
     int i = count;
     while (i > 0 && positions[i - 1] > position) {
-        tiles[i] = tiles[i - 1];          // shift bigger positions to the right
+        tiles[i] = tiles[i - 1];
         positions[i] = positions[i - 1];
         i--;
     }
